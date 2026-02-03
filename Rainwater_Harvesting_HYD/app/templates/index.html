@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hyderabad Rainwater Harvesting</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #e7f3f3; text-align: center; margin-top: 50px; }
+        .container { width: 80%; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+        img { width: 80%; border-radius: 10px; margin-top: 20px; }
+        input[type=file] { margin-top: 10px; }
+        button { background-color: teal; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #006666; }
+        table { width: 90%; margin: auto; margin-top: 20px; border-collapse: collapse; }
+        td, th { border: 1px solid #ccc; padding: 10px; text-align: center; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>💧 Hyderabad Rainwater Harvesting & Tank Optimization</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" required>
+            <br><br>
+            <button type="submit">Upload & Analyze</button>
+        </form>
+
+        {% if detected_img %}
+        <h3>Detected Rooftop</h3>
+        <img src="{{ detected_img }}" alt="Detected Rooftop">
+
+        <table>
+            <tr><th>Parameter</th><th>Value</th></tr>
+            <tr><td>Detected Rooftop Area (m²)</td><td>{{ area }}</td></tr>
+            <tr><td>Average Predicted Rainfall (mm)</td><td>{{ rainfall }}</td></tr>
+            <tr><td>Estimated Harvestable Water (litres)</td><td>{{ litres }}</td></tr>
+            <tr><td>Estimated Annual Savings (₹)</td><td>{{ savings }}</td></tr>
+        </table>
+
+        <h3>🏗️ Shared Tank Optimization Results</h3>
+        <table>
+            <tr>
+                <th>Building</th>
+                <th>Area (m²)</th>
+                <th>Harvested (L)</th>
+                <th>Monthly Demand (L)</th>
+                <th>Sufficiency (%)</th>
+                <th>Tank Cluster</th>
+                <th>Tank Latitude</th>
+                <th>Tank Longitude</th>
+            </tr>
+            {% for row in table_data %}
+            <tr>
+                <td>{{ row.Building }}</td>
+                <td>{{ row.Area_m2 }}</td>
+                <td>{{ row.Harvested_Litres|round(2) }}</td>
+                <td>{{ row.Monthly_Demand_L|round(2) }}</td>
+                <td>{{ row.Sufficiency_Percent | round(2) }}</td>
+                <td>{{ row.Tank_Cluster }}</td>
+                <td>{{ row.Tank_Latitude|round(4) }}</td>
+                <td>{{ row.Tank_Longitude|round(4) }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <h4>📍 Suggested Tank Locations</h4>
+        <table>
+            <tr><th>Tank ID</th><th>Latitude</th><th>Longitude</th></tr>
+            {% for t in tank_data %}
+            <tr>
+                <td>{{ t.Tank_ID }}</td>
+                <td>{{ t.Tank_Latitude|round(4) }}</td>
+                <td>{{ t.Tank_Longitude|round(4) }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+    </div>
+</body>
+</html>

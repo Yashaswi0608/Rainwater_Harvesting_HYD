@@ -1,0 +1,9 @@
+numpy
+pandas
+matplotlib
+opencv-python
+scikit-learn
+statsmodels
+seaborn
+flask
+Pillow
